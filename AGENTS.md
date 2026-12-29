@@ -22,7 +22,8 @@ Everything in `src` may be changed or removed. Split `game.ts` into more files a
 
 - `npm install`: once, after cloning.
 - `npm run dev`: starts the game with live reload. Run it in the background, leave it running, and give the
-  person the address it prints. If the port is taken it picks the next one, so read the address.
+  person the address it prints. If the port is taken it picks the next one, so read the address. If it says
+  another dev process is running for this project, that one is already serving the game: use its address.
 - `npm run build`: checks types and builds to `dist/`. Run it before every push.
 - `npm run build:page`: packs the game into one file, `dist-page/index.html`.
 

@@ -65,7 +65,7 @@ Read `AGENTS.md`. It says where things are, how to show the game to the person, 
 | --- | --- |
 | Your own computer | `npm run dev`, then open the address it prints. The page reloads on every change. |
 | A remote or shared machine | The same, with the settings below. |
-| A Claude cloud session | You can't open the session's dev server. The agent publishes the game as a private Claude artifact, and your open page updates each time it publishes again. |
+| A Claude cloud session | You can't open the session's dev server. The agent publishes the game as a private Claude artifact instead, and your open page updates each time it publishes again. |
 
 On a remote or shared machine, copy `.env.example` to `.env.local` and give each game its own `PORT`. Then open
 `http://MACHINE-ADDRESS:PORT`. Anyone who can reach that machine can open the game while it runs. To keep it to

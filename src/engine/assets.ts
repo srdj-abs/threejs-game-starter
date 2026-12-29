@@ -14,7 +14,15 @@ export async function loadTexture(url: string) {
   return texture;
 }
 
-export const loadModel = async (url: string) => new GLTFLoader().parseAsync(await bytes(url), '');
+export async function loadModel(url: string) {
+  const loader = new GLTFLoader();
+  loader.register((parser) => {
+    // Loads a model's own textures as plain images. The default way is blocked on some hosts.
+    parser.textureLoader = new THREE.TextureLoader(parser.options.manager);
+    return { name: 'plain-image-textures' };
+  });
+  return loader.parseAsync(await bytes(url), '');
+}
 
 export const loadSound = async (url: string) => decode(await bytes(url));
 
