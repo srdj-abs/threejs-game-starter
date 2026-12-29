@@ -1,0 +1,46 @@
+# Instructions for AI agents
+
+A small web game: Three.js, TypeScript and Vite. No framework.
+
+If `git remote get-url origin` shows `srdj-abs/threejs-game-starter`, this is the starter itself.
+Don't build a game in it. Follow "Make a new game" in README.md first.
+
+## Where things are
+
+- `src/game.ts`: the game. Start here.
+- `src/main.ts`: connects the parts.
+- `src/engine/stage.ts`: renderer, scene, camera, lights, resize.
+- `src/engine/loop.ts`: calls `update(dt)` every frame, `dt` in seconds.
+- `src/engine/input.ts`: `input.x`, `input.y`, `input.action`, `input.isDown('KeyE')`. Keyboard, touch and mouse.
+- `src/engine/assets.ts`: `loadTexture`, `loadModel`, `loadSound`. The comment on top shows how to import a file.
+- `src/engine/sound.ts`: `beep()` and `play()`.
+- `src/assets/`: models, images and sounds.
+
+Everything in `src` may be changed or removed. Split `game.ts` into more files as the game grows.
+
+## Commands
+
+- `npm install`: once, after cloning.
+- `npm run dev`: starts the game with live reload. Run it in the background, leave it running, and give the
+  person the address it prints. If the port is taken it picks the next one, so read the address.
+- `npm run build`: checks types and builds to `dist/`. Run it before every push.
+- `npm run build:page`: packs the game into one file, `dist-page/index.html`.
+
+## Showing the game to the person
+
+- Their own computer: `npm run dev`, then open the address it prints.
+- A remote or shared machine: copy `.env.example` to `.env.local`, give this game its own `PORT`, start
+  `npm run dev`, and give them the Network address. If the browser says the host is not allowed, add that
+  name to `DEV_ALLOWED_HOSTS`.
+- A Claude cloud session (`CLAUDE_CODE_REMOTE` is `true`): nobody outside the session can open its
+  localhost. Run `npm run build:page` and publish `dist-page/index.html` as an artifact, without rewriting it.
+  After each change, build again and publish to the same artifact. Their open page updates itself.
+
+## Working rules
+
+- Move things by `speed * dt`, never by a fixed amount per frame.
+- Don't create geometries, materials or vectors inside `update`. Create them once and reuse them.
+- When you remove an object for good, call `dispose()` on its geometry, material and textures.
+- Keep it playable by keyboard and by touch.
+- Check each change in a browser when you have one, and read the console for errors.
+- Commit and push only when the person says so. Never commit `.env.local`, keys or passwords.
