@@ -14,7 +14,7 @@ Replace `my-game` with their name for it. Make the repo private unless they ask 
 
 ### 1. Create the repo
 
-**With the GitHub CLI signed in** (`gh auth status` succeeds), on a computer or a remote machine:
+**On a computer or a remote machine**, with the GitHub CLI (`gh`):
 
 ```sh
 gh repo create my-game --template srdj-abs/threejs-game-starter --private --clone
@@ -37,7 +37,8 @@ Then make an empty GitHub repo, the first way that works:
 1. `gh api user/repos -f name=my-game -F private=true`
 2. Ask the person to create it at https://github.com/new, with no README, licence or .gitignore.
 
-In a cloud session, add the new repo to the session before you push. Then connect it and push:
+In a cloud session, first give the session access to the new repo: use its `add_repo` tool, or ask the person to
+add the repo to the session. Then connect it and push:
 
 ```sh
 git remote add origin https://github.com/THEIR-ACCOUNT/my-game.git
@@ -53,7 +54,8 @@ npm pkg set name=my-game
 npm install
 ```
 
-Change the `<title>` in `index.html`. Replace this README with a few lines about the new game.
+Change the `<title>` and the hint text in `index.html`. Replace this README with a few lines about the new game.
+What you still need from here is also in `AGENTS.md`.
 
 ### 3. Run it and build the game
 
@@ -63,7 +65,7 @@ Read `AGENTS.md`. It says where things are, how to show the game to the person, 
 
 | Where the agent runs | How you see the game |
 | --- | --- |
-| Your own computer | `npm run dev`, then open the address it prints. The page reloads on every change. |
+| Your own computer | The agent runs `npm run dev`. Then open the address it prints. The page reloads on every change. |
 | A remote or shared machine | The same, with the settings below. |
 | A Claude cloud session | You can't open the session's dev server. The agent publishes the game as a private Claude artifact instead, and your open page updates each time it publishes again. |
 

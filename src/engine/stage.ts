@@ -21,6 +21,7 @@ export function createStage(canvas: HTMLCanvasElement) {
   function resize() {
     renderer.setSize(innerWidth, innerHeight);
     camera.aspect = innerWidth / innerHeight;
+    camera.zoom = Math.min(1, camera.aspect / 1.2); // zoom out on a phone held upright, so the sides stay in view
     camera.updateProjectionMatrix();
   }
   addEventListener('resize', resize);

@@ -20,8 +20,8 @@ export function createGame({ scene }: Stage) {
   return function update(dt: number) {
     cube.rotation.y += dt;
 
-    cube.position.x = THREE.MathUtils.clamp(cube.position.x + input.x * speed * dt, -5, 5);
-    cube.position.z = THREE.MathUtils.clamp(cube.position.z - input.y * speed * dt, -5, 5);
+    cube.position.x = THREE.MathUtils.clamp(cube.position.x + input.x * speed * dt, -4, 4);
+    cube.position.z = THREE.MathUtils.clamp(cube.position.z - input.y * speed * dt, -4, 4);
 
     if (input.action && height === 0) {
       fallSpeed = -8;
