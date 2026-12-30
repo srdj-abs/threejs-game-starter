@@ -31,8 +31,8 @@ Everything in `src` may be changed or removed. Split `game.ts` into more files a
 
 ## Live updates
 
-Start these in every session before your first change, without being asked, and give the person the address or page
-to open. They watch the game change there while you work.
+Start these in every session before your first change to the game, without being asked. Give the person the address
+or page to open right away, not at the end, so they can watch the game change while you work.
 
 - Their own computer: `npm run dev`, then open the address it prints.
 - A remote or shared machine: copy `.env.example` to `.env.local`, give this game its own `PORT`, start

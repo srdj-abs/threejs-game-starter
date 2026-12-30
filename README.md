@@ -59,7 +59,7 @@ What you still need from here is also in `AGENTS.md`.
 
 ### 3. Start live updates, then build the game
 
-Read `AGENTS.md`. Before the first change, start live updates as it says and give the person the address or page to
+Read `AGENTS.md`. Before the first change to the game, start live updates as it says and give the person the address or page to
 open, without waiting to be asked. Then make the changes they ask for, and push when they say so.
 
 ## See changes live
