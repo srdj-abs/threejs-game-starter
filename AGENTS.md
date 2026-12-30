@@ -29,7 +29,10 @@ Everything in `src` may be changed or removed. Split `game.ts` into more files a
 - `npm run build`: checks types and builds to `dist/`. Run it before every push.
 - `npm run build:page`: packs the game into one file, `dist-page/index.html`.
 
-## Showing the game to the person
+## Live updates
+
+Start these in every session before your first change, without being asked, and give the person the address or page
+to open. They watch the game change there while you work.
 
 - Their own computer: `npm run dev`, then open the address it prints.
 - A remote or shared machine: copy `.env.example` to `.env.local`, give this game its own `PORT`, start

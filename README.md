@@ -57,9 +57,10 @@ npm install
 Change the `<title>` and the hint text in `index.html`. Replace this README with a few lines about the new game.
 What you still need from here is also in `AGENTS.md`.
 
-### 3. Run it and build the game
+### 3. Start live updates, then build the game
 
-Read `AGENTS.md`. It says where things are, how to show the game to the person, and when to push.
+Read `AGENTS.md`. Before the first change, start live updates as it says and give the person the address or page to
+open, without waiting to be asked. Then make the changes they ask for, and push when they say so.
 
 ## See changes live
 
